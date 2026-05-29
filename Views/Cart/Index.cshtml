@@ -1,0 +1,96 @@
+@model IEnumerable<EcommerceApp.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ Hàng Của Bạn";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Giỏ Hàng Của Bạn</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center py-5">
+            <h4 class="mb-3">Giỏ hàng của bạn đang trống!</h4>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-primary">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="ps-4">Sản phẩm</th>
+                                <th scope="col">Đơn giá</th>
+                                <th scope="col" style="width: 120px;">Số lượng</th>
+                                <th scope="col">Thành tiền</th>
+                                <th scope="col" class="text-end pe-4">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                            {
+                                                <img src="@item.ImageUrl" alt="@item.ProductName" class="img-thumbnail me-3" style="width: 60px; height: 60px; object-fit: cover;" />
+                                            }
+                                            else
+                                            {
+                                                <div class="bg-light text-muted d-flex align-items-center justify-content-center img-thumbnail me-3" style="width: 60px; height: 60px;">
+                                                    <i class="bi bi-image"></i>
+                                                </div>
+                                            }
+                                            <span class="fw-semibold">@item.ProductName</span>
+                                        </div>
+                                    </td>
+                                    <td>@item.Price.ToString("N0") đ</td>
+                                    <td>
+                                        <span class="badge bg-secondary rounded-pill px-3 py-2">@item.Quantity</span>
+                                    </td>
+                                    <td class="fw-bold text-danger">@item.Total.ToString("N0") đ</td>
+                                    <td class="text-end pe-4">
+                                        <form asp-action="Remove" method="post" class="d-inline">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa">
+                                                <i class="bi bi-trash"></i> Xóa
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold fs-5">Tổng cộng:</td>
+                                <td class="fw-bold text-danger fs-5">@Model.Sum(x => x.Total).ToString("N0") đ</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3">
+                <form asp-action="Clear" method="post">
+                    <button type="submit" class="btn btn-outline-secondary">Xóa tất cả</button>
+                </form>
+                <div>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary me-2">Tiếp tục mua sắm</a>
+                    <button class="btn btn-success px-4 fw-bold">Thanh toán</button>
+                </div>
+            </div>
+        </div>
+    }
+</div>

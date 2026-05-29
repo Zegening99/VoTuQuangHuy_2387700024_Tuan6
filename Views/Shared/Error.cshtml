@@ -1,0 +1,16 @@
+@model EcommerceApp.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Lỗi";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-1 text-danger"><i class="bi bi-exclamation-octagon"></i></h1>
+    <h2>Đã xảy ra lỗi!</h2>
+    @if (Model.ShowRequestId)
+    {
+        <p>Request ID: <code>@Model.RequestId</code></p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">
+        <i class="bi bi-house"></i> Về trang chủ
+    </a>
+</div>
